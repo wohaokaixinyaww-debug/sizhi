@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f3f1ec;
+  --color-paper-2: #eae7e0;
+  --color-board: #bdb7aa;
+  --color-ink: #1d1c1a;
+  --color-ink-2: #5d5a54;
+  --color-ink-3: #9a968d;
+  --color-line: #d2cdc2;
+  --color-thread: #c8372d;
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei",
+    system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun",
+    Georgia, serif;
+}
+
+/* 基础复位必须放进 base 层：否则无层级的 button{color:inherit} 会盖掉所有 text-* 工具类 */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  * {
+    -webkit-touch-callout: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  input,
+  select {
+    font: inherit;
+  }
+}
+
+/* 工作台：比纸明显更深，并带极轻的暗角，让"纸"浮在工作台上 */
+.bg-board {
+  background-color: var(--color-board);
+  background-image: radial-gradient(
+      120% 90% at 50% -10%,
+      rgba(255, 255, 255, 0.28),
+      rgba(255, 255, 255, 0) 62%
+    ),
+    radial-gradient(90% 80% at 50% 110%, rgba(60, 48, 34, 0.16), rgba(60, 48, 34, 0) 60%);
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* range */
+input[type="range"].rng {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  touch-action: pan-y;
+  margin: 0;
+}
+input[type="range"].rng::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--color-ink) var(--p, 0%),
+    var(--color-line) var(--p, 0%)
+  );
+}
+input[type="range"].rng::-moz-range-track {
+  height: 2px;
+  background: var(--color-line);
+}
+input[type="range"].rng::-moz-range-progress {
+  height: 2px;
+  background: var(--color-ink);
+}
+input[type="range"].rng::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+}
+input[type="range"].rng::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+}
+input[type="range"].rng:active::-webkit-slider-thumb {
+  background: var(--color-ink);
+}
+
+input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+input[type="color"]::-webkit-color-swatch {
+  border: 0;
+}
+
+.checker {
+  background-image: linear-gradient(45deg, #bbb 25%, transparent 25%),
+    linear-gradient(-45deg, #bbb 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #bbb 75%),
+    linear-gradient(-45deg, transparent 75%, #bbb 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+  background-color: #fff;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.18s ease-out;
+}
